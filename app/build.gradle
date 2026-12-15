@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.ratul.cameras'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.ratul.cameras'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Same key as the APK built with build.sh, so either build can update the other on the TV.
+    signingConfigs {
+        release {
+            // Keystore and password are kept outside the repo. Put these in
+            // ~/.gradle/gradle.properties: CAMERAS_KS_PASS=...
+            storeFile rootProject.file('signing/cameras.keystore')
+            storePassword findProperty('CAMERAS_KS_PASS') ?: ''
+            keyAlias 'cameras'
+            keyPassword findProperty('CAMERAS_KS_PASS') ?: ''
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
